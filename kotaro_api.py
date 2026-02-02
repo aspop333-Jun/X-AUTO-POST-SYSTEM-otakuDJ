@@ -1,5 +1,5 @@
 """
-Kotaro-Engine API Server (V3.0)
+Kotaro-Engine API Server (V4.2)
 ==============================
 5要素 (A-E) × 0〜5点 + 4連単方式によるパターン判定
 
@@ -251,7 +251,7 @@ E = round((合計ポイント / 15) * 5)
 
 
 # =============================================================================
-# コメント生成 (V3.0) - 修正版
+# コメント生成 (V4.2) - 修正版
 # =============================================================================
 
 # パターン別の実例コメント（モデルさんを褒める！構図/背景ではなく人を褒める）
@@ -271,7 +271,7 @@ PATTERN_EXAMPLES = {
 }
 
 async def call_kotaro_generation_v3(pattern_info: Dict, element_scores: Dict[str, int], name: str) -> str:
-    """V3.0: パターン情報とA-Eスコアからコメントを生成（修正版）"""
+    """V4.2: パターン情報とA-Eスコアからコメントを生成（修正版）"""
     
     # パターンIDを取得（P01〜P12形式に変換）
     pattern_id = pattern_info.get('id', 'P01')
@@ -605,7 +605,7 @@ async def get_feedback_stats():
         raise HTTPException(status_code=500, detail=str(e))
         
 if __name__ == "__main__":
-    print("\n🐯 Kotaro-Engine API Server (V3.0)")
+    print("\n🐯 Kotaro-Engine API Server (V4.2)")
     print(f"   VLM: {LMDEPLOY_API_URL}")
     print("   Mode: 5要素 × 4連単")
     print("=" * 40)
