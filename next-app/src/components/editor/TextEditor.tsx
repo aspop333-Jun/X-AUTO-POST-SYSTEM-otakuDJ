@@ -110,7 +110,7 @@ export function TextEditor() {
                 updateToast(toastId, {
                     type: 'success',
                     title: '🐯 Kotaro生成完了！',
-                    message: `表情: ${result.expression}`
+                    message: `表情: ${result.pattern.name}`
                 });
             } else {
                 throw new Error('生成に失敗しました');
@@ -566,7 +566,6 @@ export function TextEditor() {
                     {analysisResult && analysisResult.pattern && (
                         <ScoringVisualization
                             pattern={analysisResult.pattern}
-                            subScores={analysisResult.sub_scores || {}}
                             elementScores={analysisResult.element_scores || {}}
                             detectedCriteria={analysisResult.flags || analysisResult.detected_criteria || []}
                         />
